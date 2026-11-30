@@ -9,6 +9,7 @@ interface Props {
   onCatalogChange: (next: PurchaseCategoryRecord[]) => void;
   onShopsChange: (next: PurchaseShopRecord[]) => void;
   onBack: () => void;
+  backLabel?: string;
 }
 
 const inputCls =
@@ -22,6 +23,7 @@ export default function PurchaseManageView({
   onCatalogChange,
   onShopsChange,
   onBack,
+  backLabel = "← Back to Purchase",
 }: Props) {
   const [tab, setTab] = useState<"shops" | "items">("shops");
   const [shopName, setShopName] = useState("");
@@ -43,7 +45,7 @@ export default function PurchaseManageView({
     setBusy(true);
     setError("");
     try {
-      const res = await fetch("/estimates/api/purchase/shops", {
+      const res = await fetch("/adco/api/purchase/shops", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: shopName.trim(), phone: shopPhone.trim() }),
@@ -65,7 +67,7 @@ export default function PurchaseManageView({
     setBusy(true);
     setError("");
     try {
-      const res = await fetch(`/estimates/api/purchase/shops/${encodeURIComponent(id)}`, {
+      const res = await fetch(`/adco/api/purchase/shops/${encodeURIComponent(id)}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: editShopName.trim(), phone: editShopPhone.trim() }),
@@ -88,7 +90,7 @@ export default function PurchaseManageView({
     setBusy(true);
     setError("");
     try {
-      const res = await fetch(`/estimates/api/purchase/shops/${encodeURIComponent(shop.id)}`, {
+      const res = await fetch(`/adco/api/purchase/shops/${encodeURIComponent(shop.id)}`, {
         method: "DELETE",
       });
       if (!res.ok) throw new Error("Could not delete shop");
@@ -106,7 +108,7 @@ export default function PurchaseManageView({
     setBusy(true);
     setError("");
     try {
-      const res = await fetch("/estimates/api/purchase/catalog", {
+      const res = await fetch("/adco/api/purchase/catalog", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ categoryId: selectedCatId, name: newItemName.trim() }),
@@ -134,7 +136,7 @@ export default function PurchaseManageView({
     setBusy(true);
     setError("");
     try {
-      const res = await fetch(`/estimates/api/purchase/catalog/${encodeURIComponent(itemId)}`, {
+      const res = await fetch(`/adco/api/purchase/catalog/${encodeURIComponent(itemId)}`, {
         method: "DELETE",
       });
       if (!res.ok) throw new Error("Could not delete item");
@@ -165,7 +167,7 @@ export default function PurchaseManageView({
             onClick={onBack}
             className="min-h-11 px-3 rounded-lg border border-[#a88a55]/60 text-sm sm:text-base text-[#e0c48a] hover:bg-[#26221c]"
           >
-            ← Back to Purchase
+            {backLabel}
           </button>
           <span className="font-playfair text-lg text-[#e0c48a]">Items &amp; Shops</span>
         </div>

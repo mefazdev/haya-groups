@@ -23,7 +23,7 @@ export default function EstimatesLoginPage() {
           </div>
         </div>
         <div className="p-6">
-          <h1 className="text-2xl font-playfair text-[#5c4726] text-center mb-5">Estimates</h1>
+          <h1 className="text-2xl font-playfair text-[#5c4726] text-center mb-5">Adco Caterers</h1>
           <LoginForm />
         </div>
       </div>

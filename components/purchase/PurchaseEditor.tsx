@@ -141,7 +141,7 @@ export default function PurchaseEditor({
     setError("");
     setSavedNotice("");
     try {
-      const res = await fetch(`/estimates/api/purchase/orders/${encodeURIComponent(order.id)}`, {
+      const res = await fetch(`/adco/api/purchase/orders/${encodeURIComponent(order.id)}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -188,7 +188,7 @@ export default function PurchaseEditor({
     if (saveCustomToMaster && catalog[0]) {
       const targetCatId = activeCatId !== "all" ? activeCatId : catalog[0].id;
       try {
-        const res = await fetch("/estimates/api/purchase/catalog", {
+        const res = await fetch("/adco/api/purchase/catalog", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ categoryId: targetCatId, name: clean }),
@@ -217,7 +217,7 @@ export default function PurchaseEditor({
     setBusy(true);
     setError("");
     try {
-      const res = await fetch("/estimates/api/purchase/shops", {
+      const res = await fetch("/adco/api/purchase/shops", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: newShopName.trim(), phone: newShopPhone.trim() }),
@@ -251,7 +251,7 @@ export default function PurchaseEditor({
     if (!saved) return;
 
     const origin = window.location.origin;
-    const orderLink = `${origin}/estimates/purchase/order/${saved.token}`;
+    const orderLink = `${origin}/adco/purchase/order/${saved.token}`;
     const itemLines = saved.items.map((it, idx) => {
       const qtyPart = it.qty ? ` — ${it.qty}` : "";
       return `${idx + 1}. ${it.name}${qtyPart}`;
@@ -278,7 +278,7 @@ export default function PurchaseEditor({
   const copyOrderLink = async () => {
     const saved = await persistOrder();
     if (!saved) return;
-    const url = `${window.location.origin}/estimates/purchase/order/${saved.token}`;
+    const url = `${window.location.origin}/adco/purchase/order/${saved.token}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -319,7 +319,7 @@ export default function PurchaseEditor({
       downloadBlobFile(blob, filename);
       setSavedNotice("PDF downloaded");
       // Save latest changes silently in the background without blocking or flashing the Save button.
-      void fetch(`/estimates/api/purchase/orders/${encodeURIComponent(order.id)}`, {
+      void fetch(`/adco/api/purchase/orders/${encodeURIComponent(order.id)}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

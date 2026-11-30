@@ -30,11 +30,11 @@ export async function login(_previous: LoginState, form: FormData): Promise<Logi
     path: "/",
     maxAge: SESSION_MAX_AGE,
   });
-  redirect("/estimates");
+  redirect("/adco");
 }
 
 export async function logout() {
   const store = await cookies();
   store.delete({ name: SESSION_COOKIE, path: "/" });
-  redirect("/estimates/login?logged_out=1");
+  redirect("/adco/login?logged_out=1");
 }

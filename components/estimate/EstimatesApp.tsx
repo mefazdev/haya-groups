@@ -15,7 +15,6 @@ import {
   readLocalEstimates,
 } from "@/lib/estimate/storage";
 import EstimateEditor from "./EstimateEditor";
-import EstimatePwaInstall from "./EstimatePwaInstall";
 import MenuManager from "./MenuManager";
 
 type View =
@@ -158,27 +157,29 @@ export default function EstimatesApp({ initialEstimates, initialMenuCatalog }: P
   return (
     <div className="min-h-screen bg-[#f8f3ea] text-[#26221c] font-inter">
       <header className="bg-[#14120f] py-3">
-        <div className="max-w-275 mx-auto px-4 md:px-8 flex items-center justify-between gap-3">
-          <div className="relative h-12 w-16 shrink-0">
-            <Image src="/images/adco-logo.png" alt="Adco Caterers" className="object-contain" fill />
-          </div>
-          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
-            <EstimatePwaInstall />
-            <Link
-              href="/estimates/purchase"
-              className="min-h-11 inline-flex items-center px-3 rounded-lg border border-[#a88a55]/60 text-sm sm:text-base text-[#e0c48a] hover:bg-[#26221c] transition-colors"
-            >
-              Kitchen Purchase
+        <div className="max-w-275 mx-auto px-4 md:px-8 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <Link href="/adco" className="relative h-10 w-12 sm:h-12 sm:w-16 shrink-0" aria-label="Adco Home">
+              <Image src="/images/adco-logo.png" alt="Adco Caterers" className="object-contain" fill />
             </Link>
+            <Link
+              href="/adco"
+              className="min-h-10 inline-flex items-center px-2.5 sm:px-3 rounded-lg border border-[#a88a55]/60 text-xs sm:text-sm text-[#e0c48a] hover:bg-[#26221c] transition-colors whitespace-nowrap shrink-0"
+            >
+              ← Home
+            </Link>
+          </div>
+          <div className="flex items-center justify-end gap-2 sm:gap-4 shrink-0">
             <button
               type="button"
               onClick={() => setView({ kind: "menu" })}
-              className="min-h-11 px-3 rounded-lg border border-[#a88a55]/60 text-sm sm:text-base text-[#e0c48a] hover:bg-[#26221c] transition-colors"
+              className="min-h-10 sm:min-h-11 px-2.5 sm:px-3 rounded-lg border border-[#a88a55]/60 text-xs sm:text-base text-[#e0c48a] hover:bg-[#26221c] transition-colors whitespace-nowrap"
             >
-              Dishes &amp; Categories
+              <span className="sm:hidden">Dishes</span>
+              <span className="hidden sm:inline">Dishes &amp; Categories</span>
             </button>
-            <form action="/estimates/api/logout" method="POST">
-              <button type="submit" className="min-h-11 px-2 text-base text-[#f8f3ea] underline underline-offset-4">
+            <form action="/adco/api/logout" method="POST" className="shrink-0">
+              <button type="submit" className="min-h-10 sm:min-h-11 px-1.5 sm:px-2 text-xs sm:text-base text-[#f8f3ea] underline underline-offset-4 whitespace-nowrap">
                 Log out
               </button>
             </form>

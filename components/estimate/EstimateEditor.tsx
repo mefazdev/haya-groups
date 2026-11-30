@@ -1156,8 +1156,8 @@ export default function EstimateEditor({ initial, menuCatalog, onMenuCatalogChan
               {shareToken ? (() => {
                 const shareUrl =
                   typeof window !== "undefined"
-                    ? `${window.location.origin}/estimates/share/${shareToken}`
-                    : `/estimates/share/${shareToken}`;
+                    ? `${window.location.origin}/adco/share/${shareToken}`
+                    : `/adco/share/${shareToken}`;
                 const copyShareUrl = async () => {
                   let copied = false;
                   try {
@@ -1229,7 +1229,7 @@ export default function EstimateEditor({ initial, menuCatalog, onMenuCatalogChan
                         </button>
                       )}
                       <a
-                        href={`/estimates/share/${shareToken}`}
+                        href={`/adco/share/${shareToken}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={btnCls}

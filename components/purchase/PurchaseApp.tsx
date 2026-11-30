@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import EstimatePwaInstall from "@/components/estimate/EstimatePwaInstall";
 import { formatDate } from "@/lib/estimate/utils";
 import type {
   PurchaseCategoryRecord,
@@ -39,7 +38,7 @@ export default function PurchaseApp({
 
   const refreshAll = async () => {
     try {
-      const res = await fetch("/estimates/api/purchase/orders", { cache: "no-store" });
+      const res = await fetch("/adco/api/purchase/orders", { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
       setOrders(data.orders);
@@ -86,7 +85,7 @@ export default function PurchaseApp({
     setBusyId("new");
     setError("");
     try {
-      const res = await fetch("/estimates/api/purchase/orders", { method: "POST" });
+      const res = await fetch("/adco/api/purchase/orders", { method: "POST" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not create order");
       setOrders((prev) => [data.order, ...prev]);
@@ -103,7 +102,7 @@ export default function PurchaseApp({
     setBusyId(o.id);
     setError("");
     try {
-      const res = await fetch(`/estimates/api/purchase/orders/${encodeURIComponent(o.id)}`, {
+      const res = await fetch(`/adco/api/purchase/orders/${encodeURIComponent(o.id)}`, {
         method: "DELETE",
       });
       if (!res.ok) throw new Error("Could not delete order");
@@ -156,24 +155,23 @@ export default function PurchaseApp({
   return (
     <div className="min-h-screen bg-[#f8f3ea] text-[#26221c] font-inter">
       <header className="bg-[#14120f] py-3">
-        <div className="max-w-275 mx-auto px-4 md:px-8 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="relative h-12 w-16 shrink-0">
+        <div className="max-w-275 mx-auto px-4 md:px-8 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <Link href="/adco" className="relative h-10 w-12 sm:h-12 sm:w-16 shrink-0" aria-label="Adco Home">
               <Image src="/images/adco-logo.png" alt="Adco Caterers" className="object-contain" fill />
-            </div>
+            </Link>
             <Link
-              href="/estimates"
-              className="min-h-10 inline-flex items-center px-3 rounded-lg border border-[#a88a55]/60 text-sm text-[#e0c48a] hover:bg-[#26221c]"
+              href="/adco"
+              className="min-h-10 inline-flex items-center px-2.5 sm:px-3 rounded-lg border border-[#a88a55]/60 text-xs sm:text-sm text-[#e0c48a] hover:bg-[#26221c] whitespace-nowrap shrink-0"
             >
-              ← Estimates
+              ← Home
             </Link>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <EstimatePwaInstall />
+          <div className="flex items-center justify-end gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setView({ kind: "manage" })}
-              className="min-h-11 px-3 rounded-lg border border-[#a88a55]/60 text-sm text-[#e0c48a] hover:bg-[#26221c]"
+              className="min-h-10 sm:min-h-11 px-2.5 sm:px-3 rounded-lg border border-[#a88a55]/60 text-xs sm:text-sm text-[#e0c48a] hover:bg-[#26221c] whitespace-nowrap"
             >
               Items &amp; Shops
             </button>

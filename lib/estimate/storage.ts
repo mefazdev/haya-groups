@@ -13,7 +13,7 @@ async function api<T>(url: string, init?: RequestInit): Promise<T> {
     },
   });
   if (res.status === 401 && typeof window !== "undefined") {
-    window.location.href = "/estimates/login";
+    window.location.href = "/adco/login";
     throw new Error("Session expired");
   }
   const data = (await res.json().catch(() => ({}))) as T & { error?: string };
@@ -51,11 +51,11 @@ export async function fetchEstimatesState(): Promise<{
   estimates: Estimate[];
   menuCatalog: MenuCategoryRecord[];
 }> {
-  return api("/estimates/api/estimates", { cache: "no-store" });
+  return api("/adco/api/estimates", { cache: "no-store" });
 }
 
 export async function createEstimate(): Promise<Estimate> {
-  const res = await api<{ estimate: Estimate }>("/estimates/api/estimates", {
+  const res = await api<{ estimate: Estimate }>("/adco/api/estimates", {
     method: "POST",
     body: JSON.stringify({ action: "create" }),
   });
@@ -63,7 +63,7 @@ export async function createEstimate(): Promise<Estimate> {
 }
 
 export async function duplicateEstimate(sourceId: string): Promise<Estimate> {
-  const res = await api<{ estimate: Estimate }>("/estimates/api/estimates", {
+  const res = await api<{ estimate: Estimate }>("/adco/api/estimates", {
     method: "POST",
     body: JSON.stringify({ action: "duplicate", sourceId }),
   });
@@ -74,14 +74,14 @@ export async function importLocalEstimates(estimates: Estimate[]): Promise<{
   imported: number;
   estimates: Estimate[];
 }> {
-  return api("/estimates/api/estimates", {
+  return api("/adco/api/estimates", {
     method: "POST",
     body: JSON.stringify({ action: "import", estimates }),
   });
 }
 
 export async function saveEstimate(q: Estimate, keepalive = false): Promise<Estimate> {
-  const res = await api<{ estimate: Estimate }>(`/estimates/api/estimates/${encodeURIComponent(q.id)}`, {
+  const res = await api<{ estimate: Estimate }>(`/adco/api/estimates/${encodeURIComponent(q.id)}`, {
     method: "PUT",
     body: JSON.stringify({ estimate: q }),
     keepalive,
@@ -90,18 +90,18 @@ export async function saveEstimate(q: Estimate, keepalive = false): Promise<Esti
 }
 
 export async function deleteEstimate(id: string): Promise<void> {
-  await api(`/estimates/api/estimates/${encodeURIComponent(id)}`, { method: "DELETE" });
+  await api(`/adco/api/estimates/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
 
 export async function createShareLink(id: string): Promise<string> {
-  const res = await api<{ shareToken: string }>(`/estimates/api/estimates/${encodeURIComponent(id)}/share`, {
+  const res = await api<{ shareToken: string }>(`/adco/api/estimates/${encodeURIComponent(id)}/share`, {
     method: "POST",
   });
   return res.shareToken;
 }
 
 export async function revokeShareLink(id: string): Promise<void> {
-  await api(`/estimates/api/estimates/${encodeURIComponent(id)}/share`, { method: "DELETE" });
+  await api(`/adco/api/estimates/${encodeURIComponent(id)}/share`, { method: "DELETE" });
 }
 
 /* ---------------- Master Menu Catalog API ---------------- */
@@ -111,7 +111,7 @@ export async function createMenuCategoryApi(input: {
   kind?: "dish" | "utensil";
   columns?: 1 | 2;
 }): Promise<{ category: MenuCategoryRecord; menuCatalog: MenuCategoryRecord[] }> {
-  return api("/estimates/api/menu/categories", {
+  return api("/adco/api/menu/categories", {
     method: "POST",
     body: JSON.stringify(input),
   });
@@ -122,14 +122,14 @@ export async function updateMenuCategoryApi(
   patch: { title?: string; columns?: 1 | 2; kind?: "dish" | "utensil" },
 ): Promise<MenuCategoryRecord[]> {
   const res = await api<{ menuCatalog: MenuCategoryRecord[] }>(
-    `/estimates/api/menu/categories/${encodeURIComponent(id)}`,
+    `/adco/api/menu/categories/${encodeURIComponent(id)}`,
     { method: "PATCH", body: JSON.stringify(patch) },
   );
   return res.menuCatalog;
 }
 
 export async function reorderMenuCategoriesApi(orderedIds: string[]): Promise<MenuCategoryRecord[]> {
-  const res = await api<{ menuCatalog: MenuCategoryRecord[] }>("/estimates/api/menu/categories", {
+  const res = await api<{ menuCatalog: MenuCategoryRecord[] }>("/adco/api/menu/categories", {
     method: "PATCH",
     body: JSON.stringify({ orderedIds }),
   });
@@ -138,7 +138,7 @@ export async function reorderMenuCategoriesApi(orderedIds: string[]): Promise<Me
 
 export async function deleteMenuCategoryApi(id: string): Promise<MenuCategoryRecord[]> {
   const res = await api<{ menuCatalog: MenuCategoryRecord[] }>(
-    `/estimates/api/menu/categories/${encodeURIComponent(id)}`,
+    `/adco/api/menu/categories/${encodeURIComponent(id)}`,
     { method: "DELETE" },
   );
   return res.menuCatalog;
@@ -149,7 +149,7 @@ export async function createMenuItemApi(input: {
   name: string;
   isOptional?: boolean;
 }): Promise<{ item: MenuItemRecord; menuCatalog: MenuCategoryRecord[] }> {
-  return api("/estimates/api/menu/items", {
+  return api("/adco/api/menu/items", {
     method: "POST",
     body: JSON.stringify(input),
   });
@@ -160,7 +160,7 @@ export async function updateMenuItemApi(
   patch: { name?: string; categoryId?: string; isOptional?: boolean },
 ): Promise<MenuCategoryRecord[]> {
   const res = await api<{ menuCatalog: MenuCategoryRecord[] }>(
-    `/estimates/api/menu/items/${encodeURIComponent(id)}`,
+    `/adco/api/menu/items/${encodeURIComponent(id)}`,
     { method: "PATCH", body: JSON.stringify(patch) },
   );
   return res.menuCatalog;
@@ -168,7 +168,7 @@ export async function updateMenuItemApi(
 
 export async function deleteMenuItemApi(id: string): Promise<MenuCategoryRecord[]> {
   const res = await api<{ menuCatalog: MenuCategoryRecord[] }>(
-    `/estimates/api/menu/items/${encodeURIComponent(id)}`,
+    `/adco/api/menu/items/${encodeURIComponent(id)}`,
     { method: "DELETE" },
   );
   return res.menuCatalog;
