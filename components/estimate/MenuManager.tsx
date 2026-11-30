@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useState } from "react";
 import type { MenuCategoryRecord, MenuItemRecord } from "@/lib/estimate/types";
 import {
@@ -16,6 +17,7 @@ interface Props {
   catalog: MenuCategoryRecord[];
   onChange: (catalog: MenuCategoryRecord[]) => void;
   onBack: () => void;
+  backLabel?: string;
 }
 
 const inputCls =
@@ -27,7 +29,7 @@ const primaryBtnCls =
 const chipBase =
   "shrink-0 inline-flex items-center gap-1.5 max-w-60 min-h-10 px-3.5 rounded-full border text-[15px] whitespace-nowrap transition-colors";
 
-export default function MenuManager({ catalog, onChange, onBack }: Props) {
+export default function MenuManager({ catalog, onChange, onBack, backLabel = "Estimates" }: Props) {
   const [selectedId, setSelectedId] = useState(catalog[0]?.id ?? "");
   const [newCategoryTitle, setNewCategoryTitle] = useState("");
   const [newCategoryCols, setNewCategoryCols] = useState<1 | 2>(1);
@@ -187,18 +189,23 @@ export default function MenuManager({ catalog, onChange, onBack }: Props) {
   return (
     <div className="min-h-screen bg-[#f8f3ea] text-[#26221c] font-inter">
       <header className="sticky top-0 z-30 bg-[#14120f] text-[#f8f3ea] shadow-sm">
-        <div className="max-w-275 mx-auto px-2 md:px-8 py-2.5 flex items-center gap-2">
-          <button
-            onClick={onBack}
-            className="min-h-11 px-2 inline-flex items-center gap-2 text-[#f8f3ea] hover:text-[#e0c48a] transition-colors shrink-0"
-          >
-            <span className="text-xl leading-none">&larr;</span>
-            <span className="text-sm sm:text-base">Estimates</span>
-          </button>
-          <h1 className="flex-1 min-w-0 truncate font-playfair text-xl text-[#e0c48a]">
+        <div className="max-w-275 mx-auto px-4 md:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="relative h-10 w-12 sm:h-11 sm:w-14 shrink-0">
+              <Image src="/images/adco-logo.png" alt="Adco Caterers" className="object-contain" fill />
+            </div>
+            <button
+              onClick={onBack}
+              className="min-h-10 px-2.5 sm:px-3 rounded-lg border border-[#a88a55]/60 inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#e0c48a] hover:bg-[#26221c] transition-colors whitespace-nowrap"
+            >
+              <span>&larr;</span>
+              <span>{backLabel}</span>
+            </button>
+          </div>
+          <h1 className="min-w-0 truncate font-playfair text-base sm:text-xl text-[#e0c48a]">
             Dishes &amp; Categories
           </h1>
-          {status && <span className="text-sm text-[#cbbf9f] shrink-0">{status}</span>}
+          {status && <span className="text-xs sm:text-sm text-[#cbbf9f] shrink-0">{status}</span>}
         </div>
       </header>
 

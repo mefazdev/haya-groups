@@ -7,6 +7,7 @@ export const ESTIMATE_PWA_METADATA: Pick<Metadata, "manifest" | "icons" | "apple
       { url: "/adco/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/adco/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
+    shortcut: [{ url: "/adco/icon-192.png", sizes: "192x192", type: "image/png" }],
     apple: [{ url: "/adco/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   appleWebApp: {

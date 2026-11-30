@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import type { PurchaseCategoryRecord, PurchaseShopRecord } from "@/lib/purchase/types";
 
@@ -162,14 +163,19 @@ export default function PurchaseManageView({
     <div className="min-h-screen bg-[#f8f3ea] text-[#26221c] font-inter">
       <header className="bg-[#14120f] py-3">
         <div className="max-w-275 mx-auto px-4 md:px-8 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={onBack}
-            className="min-h-11 px-3 rounded-lg border border-[#a88a55]/60 text-sm sm:text-base text-[#e0c48a] hover:bg-[#26221c]"
-          >
-            {backLabel}
-          </button>
-          <span className="font-playfair text-lg text-[#e0c48a]">Items &amp; Shops</span>
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="relative h-10 w-12 sm:h-12 sm:w-16 shrink-0">
+              <Image src="/images/adco-logo.png" alt="Adco Caterers" className="object-contain" fill />
+            </div>
+            <button
+              type="button"
+              onClick={onBack}
+              className="min-h-10 sm:min-h-11 px-2.5 sm:px-3 rounded-lg border border-[#a88a55]/60 text-xs sm:text-base text-[#e0c48a] hover:bg-[#26221c] whitespace-nowrap"
+            >
+              {backLabel}
+            </button>
+          </div>
+          <span className="font-playfair text-base sm:text-lg text-[#e0c48a] truncate">Items &amp; Shops</span>
         </div>
       </header>
 

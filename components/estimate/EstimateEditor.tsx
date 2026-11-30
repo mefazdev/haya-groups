@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useLayoutEffect, useRef, useState, ReactNode } from "react";
 import type { Estimate, MenuCategoryRecord, Section } from "@/lib/estimate/types";
 import {
@@ -647,7 +648,10 @@ export default function EstimateEditor({ initial, menuCatalog, onMenuCatalogChan
     <div className="min-h-screen bg-[#f8f3ea] text-[#26221c] font-inter">
       <header className="sticky top-0 z-30 shadow-sm">
         <div className="bg-[#14120f] text-[#f8f3ea]">
-          <div className="max-w-275 mx-auto px-1 md:px-8 pt-1 flex items-center gap-1">
+          <div className="max-w-275 mx-auto px-2 md:px-8 pt-1.5 flex items-center gap-2">
+            <div className="relative h-8 w-10 shrink-0">
+              <Image src="/images/adco-logo.png" alt="Adco Caterers" className="object-contain" fill />
+            </div>
             <button
               onClick={handleBack}
               aria-label="All estimates"

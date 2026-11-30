@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { formatDate, uid } from "@/lib/estimate/utils";
 import type {
@@ -361,13 +362,18 @@ export default function PurchaseEditor({
     <div className="min-h-screen bg-[#f8f3ea] text-[#26221c] font-inter pb-28">
       <header className="bg-[#14120f] py-3 sticky top-0 z-20">
         <div className="max-w-275 mx-auto px-4 md:px-8 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={onBack}
-            className="min-h-11 px-3 rounded-lg border border-[#a88a55]/60 text-sm sm:text-base text-[#e0c48a] hover:bg-[#26221c]"
-          >
-            ← Back
-          </button>
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="relative h-9 w-11 sm:h-11 sm:w-14 shrink-0">
+              <Image src="/images/adco-logo.png" alt="Adco Caterers" className="object-contain" fill />
+            </div>
+            <button
+              type="button"
+              onClick={onBack}
+              className="min-h-10 sm:min-h-11 px-2.5 sm:px-3 rounded-lg border border-[#a88a55]/60 text-xs sm:text-base text-[#e0c48a] hover:bg-[#26221c] whitespace-nowrap"
+            >
+              ← Back
+            </button>
+          </div>
           <div className="text-center min-w-0">
             <div className="text-sm font-semibold text-[#e0c48a] truncate">{order.number}</div>
             <div className="text-xs text-[#cbbda4] truncate">{title || "Kitchen Order"}</div>
@@ -376,7 +382,7 @@ export default function PurchaseEditor({
             type="button"
             disabled={busy}
             onClick={() => persistOrder()}
-            className="min-h-11 px-4 rounded-lg bg-[#e0c48a] text-sm font-semibold text-[#14120f] hover:bg-[#d1b16f] disabled:opacity-50"
+            className="min-h-10 sm:min-h-11 px-3 sm:px-4 rounded-lg bg-[#e0c48a] text-xs sm:text-sm font-semibold text-[#14120f] hover:bg-[#d1b16f] disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             {busy ? "Saving…" : "Save"}
           </button>

@@ -18,6 +18,7 @@ export default function MenuManagerPageClient({
       catalog={catalog}
       onChange={setCatalog}
       onBack={() => router.push("/adco")}
+      backLabel="Home"
     />
   );
 }
