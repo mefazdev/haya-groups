@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Estimate, MenuCategoryRecord } from "@/lib/estimate/types";
 import { formatDate, formatINR, grandTotalOf, partyLabel } from "@/lib/estimate/utils";
@@ -161,8 +162,14 @@ export default function EstimatesApp({ initialEstimates, initialMenuCatalog }: P
           <div className="relative h-12 w-16 shrink-0">
             <Image src="/images/adco-logo.png" alt="Adco Caterers" className="object-contain" fill />
           </div>
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             <EstimatePwaInstall />
+            <Link
+              href="/estimates/purchase"
+              className="min-h-11 inline-flex items-center px-3 rounded-lg border border-[#a88a55]/60 text-sm sm:text-base text-[#e0c48a] hover:bg-[#26221c] transition-colors"
+            >
+              Kitchen Purchase
+            </Link>
             <button
               type="button"
               onClick={() => setView({ kind: "menu" })}

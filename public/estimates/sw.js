@@ -1,4 +1,4 @@
-const CACHE_NAME = "adco-estimates-v2";
+const CACHE_NAME = "adco-estimates-v3";
 const PRECACHE_URLS = [
   "/estimates/icon-192.png",
   "/estimates/icon-512.png",
@@ -72,4 +72,41 @@ self.addEventListener("fetch", (event) => {
       ),
     );
   }
+});
+
+self.addEventListener("push", (event) => {
+  if (!event.data) return;
+  let data = { title: "Adco Purchase", body: "New quotation received", url: "/estimates/purchase" };
+  try {
+    data = { ...data, ...event.data.json() };
+  } catch {
+    data.body = event.data.text();
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: "/estimates/icon-192.png",
+      badge: "/estimates/icon-192.png",
+      vibrate: [100, 50, 100],
+      data: { url: data.url || "/estimates/purchase" },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || "/estimates/purchase";
+
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then((windowClients) => {
+      for (const client of windowClients) {
+        if (client.url.includes("/estimates") && "focus" in client) {
+          client.navigate(targetUrl);
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
+    }),
+  );
 });

@@ -4,6 +4,7 @@ import { SESSION_COOKIE, clearSessionCookieHeaders, isValidSession } from "@/lib
 
 const LOGIN_PATH = "/estimates/login";
 const SHARE_PREFIX = "/estimates/share";
+const PURCHASE_ORDER_PREFIX = "/estimates/purchase/order";
 const API_PREFIX = "/estimates/api";
 const PUBLIC_PWA_ASSETS = new Set([
   "/estimates/manifest.webmanifest",
@@ -19,6 +20,7 @@ export function proxy(request: NextRequest) {
   if (
     pathname === SHARE_PREFIX ||
     pathname.startsWith(`${SHARE_PREFIX}/`) ||
+    pathname.startsWith(`${PURCHASE_ORDER_PREFIX}/`) ||
     pathname.startsWith(`${API_PREFIX}/`) ||
     PUBLIC_PWA_ASSETS.has(pathname)
   ) {
