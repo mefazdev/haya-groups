@@ -2,7 +2,7 @@ import { Document, Font, Image, Page, StyleSheet, Text, View } from "@react-pdf/
 import type { Estimate, Party, Section } from "@/lib/estimate/types";
 import { amountInWords, costLabel, formatDate, formatINR, grandTotalOf, partyLabel } from "@/lib/estimate/utils";
 
-// Noto includes the ₹ glyph, which the built-in PDF fonts lack.
+// Noto includes the ₹ glyph, which the built-in PDF fonts lack; Manjari covers Malayalam + Latin.
 export function registerFonts(origin: string) {
   Font.register({
     family: "Sans",
@@ -18,8 +18,18 @@ export function registerFonts(origin: string) {
       { src: `${origin}/fonts/NotoSerif-Bold.ttf`, fontWeight: "bold" },
     ],
   });
+  Font.register({
+    family: "Malayalam",
+    fonts: [
+      { src: `${origin}/fonts/Manjari-Regular.ttf` },
+      { src: `${origin}/fonts/Manjari-Bold.ttf`, fontWeight: "bold" },
+    ],
+  });
   Font.registerHyphenationCallback((word) => [word]);
 }
+
+const ml = (text?: string) =>
+  text && /[\u0D00-\u0D7F]/.test(text) ? { fontFamily: "Malayalam" as const } : {};
 
 type Palette = Record<"ACCENT" | "DEEP" | "INK" | "MUTED" | "PAGE" | "COVER" | "COVER_TEXT" | "COVER_MUTED" | "BAND" | "LINE" | "TABLE_HEAD", string>;
 
@@ -148,9 +158,9 @@ export function EstimateDocument({ q, logoSrc }: { q: Estimate; logoSrc: string 
             {/* <Text style={s.coverName}>{q.company.name}</Text> */}
             {q.company.tagline ? <Text style={s.coverTagline}>{q.company.tagline}</Text> : null}
             <View style={s.coverRule} />
-            <Text style={s.coverDoc}>{q.documentTitle} prepared for</Text>
-            <Text style={s.coverClient}>{q.client.name || "—"}</Text>
-            {eventLine ? <Text style={s.coverEvent}>{eventLine}</Text> : null}
+            <Text style={[s.coverDoc, ml(q.documentTitle)]}>{q.documentTitle} prepared for</Text>
+            <Text style={[s.coverClient, ml(q.client.name)]}>{q.client.name || "—"}</Text>
+            {eventLine ? <Text style={[s.coverEvent, ml(eventLine)]}>{eventLine}</Text> : null}
           </View>
           <Text style={s.coverContact}>
             {q.company.address}
@@ -167,9 +177,9 @@ export function EstimateDocument({ q, logoSrc }: { q: Estimate; logoSrc: string 
         return (
         <Page key={party.id} size="A4" style={s.page}>
           <View style={s.frame} fixed />
-          {q.menuTitle ? <Text style={s.menuTitle}>{q.menuTitle}</Text> : null}
-          {hasManyParties ? <Text style={s.partyName}>{partyLabel(party, partyIndex)}</Text> : null}
-          {hasManyParties && summary ? <Text style={s.partyMeta}>{summary}</Text> : null}
+          {q.menuTitle ? <Text style={[s.menuTitle, ml(q.menuTitle)]}>{q.menuTitle}</Text> : null}
+          {hasManyParties ? <Text style={[s.partyName, ml(partyLabel(party, partyIndex))]}>{partyLabel(party, partyIndex)}</Text> : null}
+          {hasManyParties && summary ? <Text style={[s.partyMeta, ml(summary)]}>{summary}</Text> : null}
           {sections.map((sec) => {
             const rows = chunk(sec.items, sec.columns);
             const renderRow = (row: typeof sec.items, key: number) => (
@@ -177,8 +187,8 @@ export function EstimateDocument({ q, logoSrc }: { q: Estimate; logoSrc: string 
                 {row.map((it) => (
                   <View key={it.id} style={[s.item, { width: sec.columns === 2 ? "50%" : "100%" }]}>
                     <Text style={s.bullet}>•</Text>
-                    <Text style={s.itemName}>{it.name}</Text>
-                    {it.qty ? <Text style={s.itemQty}>{it.qty}</Text> : null}
+                    <Text style={[s.itemName, ml(it.name)]}>{it.name}</Text>
+                    {it.qty ? <Text style={[s.itemQty, ml(it.qty)]}>{it.qty}</Text> : null}
                   </View>
                 ))}
               </View>
@@ -188,7 +198,7 @@ export function EstimateDocument({ q, logoSrc }: { q: Estimate; logoSrc: string 
               <View key={sec.id} wrap={rows.length > MAX_UNBROKEN_ROWS}>
                 {/* Heading travels with its first row so it is never orphaned at a page end. */}
                 <View wrap={false}>
-                  <Text style={s.sectionTitle}>{sec.title}</Text>
+                  <Text style={[s.sectionTitle, ml(sec.title)]}>{sec.title}</Text>
                   {renderRow(rows[0], 0)}
                 </View>
                 {rows.slice(1).map((row, i) => renderRow(row, i + 1))}
@@ -202,7 +212,7 @@ export function EstimateDocument({ q, logoSrc }: { q: Estimate; logoSrc: string 
 
       <Page size="A4" style={s.page}>
         <View style={s.band}>
-          <Text style={s.bandTitle}>{q.documentTitle}</Text>
+          <Text style={[s.bandTitle, ml(q.documentTitle)]}>{q.documentTitle}</Text>
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <Image src={logoSrc} style={s.bandLogo} />
         </View>
@@ -225,9 +235,9 @@ export function EstimateDocument({ q, logoSrc }: { q: Estimate; logoSrc: string 
         <View style={[s.row, { marginTop: 20 }]}>
           <View style={{ flex: 1, marginRight: 16 }}>
             <Text style={s.blockTitle}>Bill To</Text>
-            <Text style={{ fontWeight: "bold", fontSize: 18 }}>{q.client.name}</Text>
+            <Text style={[{ fontWeight: "bold", fontSize: 18 }, ml(q.client.name)]}>{q.client.name}</Text>
             {q.client.phone ? <Text style={s.small}>{q.client.phone}</Text> : null}
-            {q.client.address ? <Text style={s.small}>{q.client.address}</Text> : null}
+            {q.client.address ? <Text style={[s.small, ml(q.client.address)]}>{q.client.address}</Text> : null}
           </View>
           <View style={{ flex: 1.2 }}>
             <Text style={s.blockTitle}>Event Details</Text>
@@ -235,8 +245,8 @@ export function EstimateDocument({ q, logoSrc }: { q: Estimate; logoSrc: string 
               .filter(([, v]) => v)
               .map(([label, value]) => (
                 <View key={label} style={s.detailRow}>
-                  <Text style={s.detailLabel}>{label}</Text>
-                  <Text style={s.detailValue}>{value}</Text>
+                  <Text style={[s.detailLabel, ml(label)]}>{label}</Text>
+                  <Text style={[s.detailValue, ml(value)]}>{value}</Text>
                 </View>
               ))}
           </View>
@@ -247,12 +257,15 @@ export function EstimateDocument({ q, logoSrc }: { q: Estimate; logoSrc: string 
             <Text style={[s.cellDesc, s.thText]}>Description</Text>
             <Text style={[s.cellAmt, s.thText]}>Total (₹)</Text>
           </View>
-          {q.costs.map((c, i) => (
+          {q.costs.map((c, i) => {
+            const label = costLabel(q, c);
+            return (
             <View key={c.id} style={[s.tr, i === q.costs.length - 1 ? { borderBottomWidth: 0 } : {}]} wrap={false}>
-              <Text style={s.cellDesc}>{costLabel(q, c)}</Text>
+              <Text style={[s.cellDesc, ml(label)]}>{label}</Text>
               <Text style={s.cellAmt}>{formatINR(Number(c.amount) || 0)}</Text>
             </View>
-          ))}
+            );
+          })}
         </View>
 
         <View style={s.totals} wrap={false}>
@@ -263,17 +276,17 @@ export function EstimateDocument({ q, logoSrc }: { q: Estimate; logoSrc: string 
         </View>
         <Text style={s.words}>{amountInWords(total)}</Text>
 
-        {q.quantityNote ? <Text style={[s.small, { marginTop: 14 }]}>** {q.quantityNote} **</Text> : null}
+        {q.quantityNote ? <Text style={[s.small, { marginTop: 14 }, ml(q.quantityNote)]}>** {q.quantityNote} **</Text> : null}
         <Footer q={q} />
       </Page>
 
       <Page size="A4" style={s.page}>
         {q.paymentTerms ? <Text style={s.notesTitle}>Payment Terms</Text> : null}
-        {q.paymentTerms ? <Text style={s.small}>{q.paymentTerms}</Text> : null}
+        {q.paymentTerms ? <Text style={[s.small, ml(q.paymentTerms)]}>{q.paymentTerms}</Text> : null}
         {q.terms ? <Text style={s.notesTitle}>Terms & Conditions</Text> : null}
-        {q.terms ? <Text style={s.small}>{q.terms}</Text> : null}
+        {q.terms ? <Text style={[s.small, ml(q.terms)]}>{q.terms}</Text> : null}
         {q.wasteTerms ? <Text style={s.notesTitle}>Waste Management</Text> : null}
-        {q.wasteTerms ? <Text style={s.small}>{q.wasteTerms}</Text> : null}
+        {q.wasteTerms ? <Text style={[s.small, ml(q.wasteTerms)]}>{q.wasteTerms}</Text> : null}
         <View style={s.sign} wrap={false}>
           <Text>For {q.company.name},</Text>
           <View style={{ height: 30 }} />
